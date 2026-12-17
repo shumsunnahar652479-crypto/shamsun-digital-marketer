@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { usePortfolio, OperationType, handleFirestoreError } from '../context/PortfolioContext';
 import { db } from '../firebase';
 import { collection, addDoc } from 'firebase/firestore';
+import { resolveImageUrl, purplePortraitImg, getPublicFallbackUrl } from '../data/portfolioData';
 import { 
   Mail, 
   Phone, 
@@ -13,7 +14,8 @@ import {
   Sparkles, 
   ArrowUp, 
   Share2,
-  Edit3
+  Edit3,
+  Camera
 } from 'lucide-react';
 
 interface ContactFooterProps {
@@ -29,7 +31,7 @@ export default function ContactFooter({
   onOpenCvModal,
   lang 
 }: ContactFooterProps) {
-  const { data, setIsAdminOpen } = usePortfolio();
+  const { data, setIsAdminOpen, openAdminWithTab } = usePortfolio();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -101,7 +103,7 @@ export default function ContactFooter({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const currentPortrait = data.personal.portraitImage || '/src/assets/images/shamsun_purple_portrait_1792125845025.jpg';
+  const currentPortrait = resolveImageUrl(data.personal.portraitImage, purplePortraitImg);
 
   return (
     <footer id="contact" className="bg-[#08080c] text-white pt-16 pb-12 border-t border-[#1c1c27]">
@@ -322,6 +324,19 @@ export default function ContactFooter({
                   alt={data.personal.name}
                   className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    const publicUrl = getPublicFallbackUrl(data.personal.portraitImage, purplePortraitImg);
+                    if (!target.dataset.triedPublic && target.src !== publicUrl) {
+                      target.dataset.triedPublic = 'true';
+                      target.src = publicUrl;
+                      return;
+                    }
+                    if (!target.dataset.hasFallback) {
+                      target.dataset.hasFallback = 'true';
+                      target.src = purplePortraitImg;
+                    }
+                  }}
                 />
               </div>
 
@@ -333,11 +348,11 @@ export default function ContactFooter({
               {/* Quick Change Photo in CMS */}
               <button
                 type="button"
-                onClick={() => setIsAdminOpen(true)}
+                onClick={() => openAdminWithTab('profile')}
                 className="absolute inset-0 m-auto w-10 h-10 rounded-full bg-purple-600/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
-                title="Change Photo in CMS"
+                title="Change Photo in CMS Studio"
               >
-                <Edit3 className="w-4 h-4" />
+                <Camera className="w-4 h-4" />
               </button>
             </div>
 

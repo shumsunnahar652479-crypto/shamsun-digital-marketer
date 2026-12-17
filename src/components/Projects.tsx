@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { ArrowUpRight, X, Check, Plus, Edit3, Trash2 } from 'lucide-react';
-import { Project } from '../data/portfolioData';
+import { ArrowUpRight, X, Check, Plus, Edit3, Trash2, Camera } from 'lucide-react';
+import { Project, resolveImageUrl, techGadgetsImg, getPublicFallbackUrl } from '../data/portfolioData';
 
 interface ProjectsProps {
   lang: 'en' | 'bn';
 }
 
 export default function Projects({ lang }: ProjectsProps) {
-  const { data, setIsAdminOpen, deleteProject } = usePortfolio();
+  const { data, setIsAdminOpen, openAdminWithTab, deleteProject } = usePortfolio();
   const [activeProjectModal, setActiveProjectModal] = useState<Project | null>(null);
 
   return (
@@ -24,7 +24,7 @@ export default function Projects({ lang }: ProjectsProps) {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setIsAdminOpen(true)}
+              onClick={() => openAdminWithTab('projects')}
               className="text-xs font-mono tracking-wider uppercase text-purple-400 hover:text-white flex items-center gap-1.5 transition-colors bg-[#141420] px-3 py-1.5 rounded-lg border border-[#242436]"
             >
               <Plus className="w-3.5 h-3.5 text-purple-400" />
@@ -50,14 +50,26 @@ export default function Projects({ lang }: ProjectsProps) {
               className="flex flex-col justify-between rounded-2xl bg-[#12121b] border border-[#1e1e2d] hover:border-purple-500/50 overflow-hidden transition-all group cursor-pointer shadow-lg hover:shadow-[0_0_25px_rgba(168,85,247,0.15)] relative"
             >
               {/* Quick Admin Actions on Hover */}
-              <div className="absolute top-3 right-3 z-20 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setIsAdminOpen(true);
+                    openAdminWithTab('projects', idx);
                   }}
-                  className="p-1 rounded bg-black/80 text-purple-300 hover:text-white"
+                  className="px-2 py-1 rounded bg-black/85 text-purple-300 hover:text-white flex items-center gap-1 text-3xs font-mono border border-purple-500/40 shadow-md backdrop-blur-sm"
+                  title="Change Featured Image / ছবি পরিবর্তন"
+                >
+                  <Camera className="w-3 h-3 text-purple-400" />
+                  <span>Change Image</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openAdminWithTab('projects', idx);
+                  }}
+                  className="p-1 rounded bg-black/80 text-purple-300 hover:text-white border border-white/10"
                   title="Edit in CMS"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
@@ -70,7 +82,7 @@ export default function Projects({ lang }: ProjectsProps) {
                       deleteProject(idx);
                     }
                   }}
-                  className="p-1 rounded bg-black/80 text-rose-400 hover:text-rose-300"
+                  className="p-1 rounded bg-black/80 text-rose-400 hover:text-rose-300 border border-white/10"
                   title="Delete Project"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -81,10 +93,23 @@ export default function Projects({ lang }: ProjectsProps) {
                 {/* Visual Image Container with 01, 02 index badge in corner */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#181824]">
                   <img
-                    src={project.image}
+                    src={resolveImageUrl(project.image, getPublicFallbackUrl(project.image))}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500"
                     referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      const publicUrl = getPublicFallbackUrl(project.image);
+                      if (!target.dataset.triedPublic && target.src !== publicUrl) {
+                        target.dataset.triedPublic = 'true';
+                        target.src = publicUrl;
+                        return;
+                      }
+                      if (!target.dataset.hasFallback) {
+                        target.dataset.hasFallback = 'true';
+                        target.src = techGadgetsImg;
+                      }
+                    }}
                   />
 
                   {/* Top Left Number Badge */}
@@ -164,10 +189,23 @@ export default function Projects({ lang }: ProjectsProps) {
             {/* Header Image */}
             <div className="relative aspect-[16/9] w-full bg-[#181824]">
               <img
-                src={activeProjectModal.image}
+                src={resolveImageUrl(activeProjectModal.image, getPublicFallbackUrl(activeProjectModal.image))}
                 alt={activeProjectModal.title}
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  const publicUrl = getPublicFallbackUrl(activeProjectModal.image);
+                  if (!target.dataset.triedPublic && target.src !== publicUrl) {
+                    target.dataset.triedPublic = 'true';
+                    target.src = publicUrl;
+                    return;
+                  }
+                  if (!target.dataset.hasFallback) {
+                    target.dataset.hasFallback = 'true';
+                    target.src = techGadgetsImg;
+                  }
+                }}
               />
               <button
                 type="button"
@@ -237,14 +275,30 @@ export default function Projects({ lang }: ProjectsProps) {
               )}
 
               {/* Footer CTA */}
-              <div className="mt-8 pt-4 border-t border-[#1e1e2d] flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => setActiveProjectModal(null)}
-                  className="text-xs font-mono text-slate-400 hover:text-white"
-                >
-                  Close
-                </button>
+              <div className="mt-8 pt-4 border-t border-[#1e1e2d] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProjectModal(null)}
+                    className="text-xs font-mono text-slate-400 hover:text-white"
+                  >
+                    Close
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const currentIdx = data.projects.findIndex(p => p.id === activeProjectModal.id);
+                      setActiveProjectModal(null);
+                      openAdminWithTab('projects', currentIdx >= 0 ? currentIdx : 0);
+                    }}
+                    className="px-3 py-1.5 text-2xs font-mono font-bold uppercase tracking-wider text-purple-300 hover:text-white bg-[#1a1a28] hover:bg-purple-900/60 rounded-xl transition-all border border-purple-500/30 flex items-center gap-1.5"
+                  >
+                    <Camera className="w-3.5 h-3.5 text-purple-400" />
+                    <span>Change Image (ছবি পরিবর্তন)</span>
+                  </button>
+                </div>
+
                 <a
                   href="#contact"
                   onClick={() => setActiveProjectModal(null)}

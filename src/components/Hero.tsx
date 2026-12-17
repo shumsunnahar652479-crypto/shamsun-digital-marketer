@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { ArrowUpRight, Sparkles, Phone, Mail, Copy, Check, Edit3 } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Phone, Mail, Copy, Check, Edit3, Camera } from 'lucide-react';
+import { resolveImageUrl, purplePortraitImg, corporatePortraitImg, getPublicFallbackUrl } from '../data/portfolioData';
 
 interface HeroProps {
   onOpenCvModal: () => void;
@@ -8,7 +9,7 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenCvModal, lang }: HeroProps) {
-  const { data, setIsAdminOpen } = usePortfolio();
+  const { data, setIsAdminOpen, openAdminWithTab } = usePortfolio();
   const [copiedType, setCopiedType] = useState<'phone' | 'email' | null>(null);
   const [activePhoto, setActivePhoto] = useState<'purple' | 'corporate'>('purple');
 
@@ -18,9 +19,11 @@ export default function Hero({ onOpenCvModal, lang }: HeroProps) {
     setTimeout(() => setCopiedType(null), 2000);
   };
 
-  const currentPortrait = activePhoto === 'purple' 
-    ? (data.personal.portraitImage || '/src/assets/images/shamsun_purple_portrait_1792125845025.jpg')
-    : (data.personal.corporateImage || '/src/assets/images/shamsun_portrait_pro_1792121184000.jpg');
+  const defaultImg = activePhoto === 'purple' ? purplePortraitImg : corporatePortraitImg;
+  const currentPortrait = resolveImageUrl(
+    activePhoto === 'purple' ? data.personal.portraitImage : data.personal.corporateImage,
+    defaultImg
+  );
 
   return (
     <section className="relative pt-6 pb-14 md:pt-10 md:pb-20 bg-[#0a0a0e] text-white overflow-hidden border-b border-[#1c1c27]">
@@ -57,7 +60,7 @@ export default function Hero({ onOpenCvModal, lang }: HeroProps) {
               <p className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-200/90 leading-relaxed mb-3">
                 {lang === 'en'
                   ? data.personal.tagline
-                  : 'আমি এমন ডিজিটাল মার্কেটিং ক্যাম্পেইন ডিজাইন ও স্কেল করি যা সেলস ও ব্যবসার ধারাবাহিক প্রবৃদ্ধি নিশ্চিত করে।'}
+                  : 'আমি হাই-কনভার্টিং মেটা ও গুগল অ্যাডস, ওয়ার্ডপ্রেস ওয়েব ডিজাইন, অন-পেজ ও লোকাল এসইও এবং এআই ভিডিও অ্যাডসের মাধ্যমে ব্যবসার সেলস ও প্রবৃদ্ধি নিশ্চিত করি।'}
               </p>
 
               <div className="font-mono text-2xs sm:text-xs text-purple-400 tracking-widest uppercase mb-6 flex items-center gap-2">
@@ -65,33 +68,88 @@ export default function Hero({ onOpenCvModal, lang }: HeroProps) {
                 <Sparkles className="w-3 h-3 text-purple-400 inline" />
               </div>
 
-              {/* Dynamic Core Specializations List */}
-              <div className="p-3.5 rounded-xl bg-[#13131c] border border-purple-500/20 mb-8 max-w-lg">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="text-2xs font-mono uppercase text-purple-300 font-semibold flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                    <span>Core Expertise & Focus:</span>
+              {/* Dynamic Core Expertise & Focus Card */}
+              {(() => {
+                const skills = data.coreExpertise || [];
+                const mid = Math.ceil(skills.length / 2);
+                const leftSkills = skills.slice(0, mid);
+                const rightSkills = skills.slice(mid);
+
+                return (
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#13131c] border border-purple-500/20 mb-8 w-full">
+                    <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-white/[0.07]">
+                      <h2 className="text-[11px] font-mono uppercase tracking-wider text-purple-300 font-semibold whitespace-nowrap">
+                        Core Expertise &amp; Focus
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => openAdminWithTab('profile', undefined, 'core-expertise')}
+                        className="text-[11px] font-mono text-purple-400 hover:text-white flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                      >
+                        <Edit3 className="w-3 h-3" />
+                        <span>Edit in CMS</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
+                      <div>
+                        {leftSkills.map((skill, idx) => {
+                          const isPrimary = idx < 5;
+                          return (
+                            <div
+                              key={`${idx}-${skill}`}
+                              className="flex items-center gap-2.5 py-1.5 border-b border-white/[0.05] sm:last:border-b-0"
+                            >
+                              <span
+                                className={`font-mono text-[11px] tabular-nums w-5 shrink-0 ${
+                                  isPrimary ? 'text-purple-400 font-semibold' : 'text-purple-400/65'
+                                }`}
+                              >
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              <span
+                                className={`text-xs leading-snug ${
+                                  isPrimary ? 'text-slate-100 font-semibold' : 'text-slate-300 font-normal'
+                                }`}
+                              >
+                                {skill}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div>
+                        {rightSkills.map((skill, offsetIdx) => {
+                          const globalIdx = mid + offsetIdx;
+                          const isPrimary = globalIdx < 5;
+                          return (
+                            <div
+                              key={`${globalIdx}-${skill}`}
+                              className="flex items-center gap-2.5 py-1.5 border-b border-white/[0.05] last:border-b-0"
+                            >
+                              <span
+                                className={`font-mono text-[11px] tabular-nums w-5 shrink-0 ${
+                                  isPrimary ? 'text-purple-400 font-semibold' : 'text-purple-400/65'
+                                }`}
+                              >
+                                {String(globalIdx + 1).padStart(2, '0')}
+                              </span>
+                              <span
+                                className={`text-xs leading-snug ${
+                                  isPrimary ? 'text-slate-100 font-semibold' : 'text-slate-300 font-normal'
+                                }`}
+                              >
+                                {skill}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsAdminOpen(true)}
-                    className="text-3xs font-mono text-purple-400 hover:text-white flex items-center gap-1"
-                  >
-                    <Edit3 className="w-2.5 h-2.5" />
-                    <span>Edit in CMS</span>
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5 text-2xs text-slate-300">
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">FB Marketplace Listing</span>
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">Facebook Ads & Boosting</span>
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">FB Group Marketing</span>
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">Google Ads & GA4</span>
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">Email Marketing</span>
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">Lead Generation</span>
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">Data Entry</span>
-                  <span className="bg-[#1b1b28] px-2 py-0.5 rounded text-purple-200 border border-purple-500/10">AI Video Ads</span>
-                </div>
-              </div>
+                );
+              })()}
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3">
@@ -122,6 +180,17 @@ export default function Hero({ onOpenCvModal, lang }: HeroProps) {
             {/* Container */}
             <div className="relative w-full max-w-[380px] sm:max-w-[420px]">
               
+              {/* Top Left "Change Photo" Button */}
+              <button
+                type="button"
+                onClick={() => openAdminWithTab('profile')}
+                className="absolute top-2 left-2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#12121b]/90 hover:bg-purple-900/90 backdrop-blur-md border border-purple-500/40 text-2xs font-semibold text-purple-200 hover:text-white tracking-wider shadow-lg transition-all group"
+                title="Change or upload your own image"
+              >
+                <Camera className="w-3.5 h-3.5 text-purple-400 group-hover:scale-110 transition-transform" />
+                <span>Change Photo / ছবি পরিবর্তন</span>
+              </button>
+
               {/* Top Right "AVAILABLE FOR PROJECTS" Pill with Pulsing Purple Dot */}
               <div className="absolute top-2 right-2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#12121b]/90 backdrop-blur-md border border-purple-500/30 text-2xs font-semibold text-purple-200 tracking-wider shadow-lg">
                 <span className="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc] animate-pulse" />
@@ -135,6 +204,19 @@ export default function Hero({ onOpenCvModal, lang }: HeroProps) {
                   alt={data.personal.name}
                   className="w-full h-[460px] sm:h-[490px] object-cover object-top transition-transform duration-700 group-hover:scale-102"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    const publicUrl = getPublicFallbackUrl(activePhoto === 'purple' ? data.personal.portraitImage : data.personal.corporateImage, defaultImg);
+                    if (!target.dataset.triedPublic && target.src !== publicUrl) {
+                      target.dataset.triedPublic = 'true';
+                      target.src = publicUrl;
+                      return;
+                    }
+                    if (!target.dataset.hasFallback) {
+                      target.dataset.hasFallback = 'true';
+                      target.src = defaultImg;
+                    }
+                  }}
                 />
 
                 {/* Subtle Gradient Scrim at Bottom */}
@@ -156,7 +238,7 @@ export default function Hero({ onOpenCvModal, lang }: HeroProps) {
                       <button
                         type="button"
                         onClick={() => setActivePhoto(activePhoto === 'purple' ? 'corporate' : 'purple')}
-                        className="text-3xs font-mono text-purple-300 bg-purple-950/80 px-2 py-1 rounded border border-purple-500/30 hover:bg-purple-900 transition-colors"
+                        className="text-3xs font-mono text-purple-300 bg-purple-950/80 px-2.5 py-1 rounded-lg border border-purple-500/30 hover:bg-purple-900 transition-colors"
                         title="Toggle Photo Style"
                       >
                         {activePhoto === 'purple' ? 'Photo 2' : 'Photo 1'}
@@ -164,11 +246,12 @@ export default function Hero({ onOpenCvModal, lang }: HeroProps) {
 
                       <button
                         type="button"
-                        onClick={() => setIsAdminOpen(true)}
-                        className="p-1 rounded bg-[#252538] text-purple-300 hover:text-white"
-                        title="Upload New Photo in CMS"
+                        onClick={() => openAdminWithTab('profile')}
+                        className="flex items-center gap-1 text-3xs font-mono text-purple-200 bg-purple-600 hover:bg-purple-500 px-2.5 py-1 rounded-lg shadow-sm transition-all"
+                        title="Upload New Photo in Admin Studio"
                       >
-                        <Edit3 className="w-3 h-3" />
+                        <Camera className="w-3 h-3 text-white" />
+                        <span>Edit</span>
                       </button>
                     </div>
                   </div>

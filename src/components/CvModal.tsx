@@ -1,5 +1,6 @@
 import { Printer, X, Download, Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { PORTFOLIO_DATA, resolveImageUrl, corporatePortraitImg, getPublicFallbackUrl } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 interface CvModalProps {
   isOpen: boolean;
@@ -7,7 +8,11 @@ interface CvModalProps {
 }
 
 export default function CvModal({ isOpen, onClose }: CvModalProps) {
+  const { data } = usePortfolio();
   if (!isOpen) return null;
+
+  const personal = data?.personal || PORTFOLIO_DATA.personal;
+  const cvImage = resolveImageUrl(personal.corporateImage || personal.portraitImage, corporatePortraitImg);
 
   const handlePrint = () => {
     window.print();
@@ -22,7 +27,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono uppercase text-blue-400">Curriculum Vitae</span>
             <span className="text-slate-500">|</span>
-            <span className="text-sm font-semibold text-white">{PORTFOLIO_DATA.personal.name}</span>
+            <span className="text-sm font-semibold text-white">{personal.name}</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -53,34 +58,47 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-8 border-b-2 border-slate-200">
             <div className="md:col-span-8">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight uppercase">
-                {PORTFOLIO_DATA.personal.name}
+                {personal.name}
               </h1>
               <div className="text-sm sm:text-base font-bold text-blue-700 tracking-wider uppercase mt-1">
-                DIGITAL MARKETER
+                {personal.displayTitle || 'DIGITAL MARKETER'}
               </div>
 
               {/* Contact Icons Bar */}
               <div className="flex flex-wrap items-center gap-4 mt-4 text-xs text-slate-600">
                 <div className="flex items-center gap-1.5 font-mono">
                   <Phone className="w-3.5 h-3.5 text-blue-600" />
-                  <span>{PORTFOLIO_DATA.personal.phone}</span>
+                  <span>{personal.phone}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-blue-600" />
-                  <span>{PORTFOLIO_DATA.personal.email}</span>
+                  <span>{personal.email}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Kaligonj, Gazipur</span>
+                  <span>{personal.location || 'Kaligonj, Gazipur'}</span>
                 </div>
               </div>
             </div>
 
             <div className="md:col-span-4 flex justify-start md:justify-end">
               <img
-                src="/src/assets/images/shamsun_portrait_pro_1792121184000.jpg"
-                alt={PORTFOLIO_DATA.personal.name}
+                src={cvImage}
+                alt={personal.name}
                 className="w-28 h-32 object-cover object-top rounded-lg border-2 border-slate-200 shadow-xs"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  const publicUrl = getPublicFallbackUrl(personal.corporateImage || personal.portraitImage, corporatePortraitImg);
+                  if (!target.dataset.triedPublic && target.src !== publicUrl) {
+                    target.dataset.triedPublic = 'true';
+                    target.src = publicUrl;
+                    return;
+                  }
+                  if (!target.dataset.hasFallback) {
+                    target.dataset.hasFallback = 'true';
+                    target.src = corporatePortraitImg;
+                  }
+                }}
               />
             </div>
           </div>
@@ -138,27 +156,27 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                 <div className="space-y-2 text-2xs sm:text-xs text-slate-600">
                   <div>
                     <span className="font-semibold text-slate-800 block">Father's Name:</span>
-                    <span>{PORTFOLIO_DATA.personal.fatherName}</span>
+                    <span>{personal.fatherName}</span>
                   </div>
                   <div>
                     <span className="font-semibold text-slate-800 block">Mother's Name:</span>
-                    <span>{PORTFOLIO_DATA.personal.motherName}</span>
+                    <span>{personal.motherName}</span>
                   </div>
                   <div>
                     <span className="font-semibold text-slate-800 block">Date of Birth:</span>
-                    <span>{PORTFOLIO_DATA.personal.dob}</span>
+                    <span>{personal.dob}</span>
                   </div>
                   <div>
                     <span className="font-semibold text-slate-800 block">Nationality:</span>
-                    <span>{PORTFOLIO_DATA.personal.nationality}</span>
+                    <span>{personal.nationality}</span>
                   </div>
                   <div>
                     <span className="font-semibold text-slate-800 block">Present Address:</span>
-                    <span>{PORTFOLIO_DATA.personal.location}</span>
+                    <span>{personal.location}</span>
                   </div>
                   <div>
                     <span className="font-semibold text-slate-800 block">Permanent Address:</span>
-                    <span>{PORTFOLIO_DATA.personal.permanentLocation}</span>
+                    <span>{personal.permanentLocation}</span>
                   </div>
                 </div>
               </div>
@@ -174,7 +192,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
                   Career Objective
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
-                  {PORTFOLIO_DATA.personal.objectiveEn}
+                  {personal.objectiveEn}
                 </p>
               </div>
 

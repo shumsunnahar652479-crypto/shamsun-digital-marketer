@@ -1,8 +1,148 @@
+import purplePortraitImg from '../assets/images/shamsun_purple_portrait_1792125845025.jpg';
+import corporatePortraitImg from '../assets/images/shamsun_portrait_pro_1792121184000.jpg';
+import techGadgetsImg from '../assets/images/ai_cinematic_tech_gadget_1792413791739.jpg';
+import ecommerceImg from '../assets/images/ecommerce_website_store_1792413810619.jpg';
+import virtualTryonImg from '../assets/images/ai_virtual_tryon_ad_1792413829863.jpg';
+import aiInfluencerImg from '../assets/images/ai_influencer_ugc_reels_1792413849514.jpg';
+import metaPurpleImg from '../assets/images/project_meta_purple_1792125845645.jpg';
+import aiPromoPurpleImg from '../assets/images/project_ai_promo_purple_1792125846263.jpg';
+import analyticsCampaignImg from '../assets/images/analytics_ad_campaign_1792121185807.jpg';
+import seoGrowthImg from '../assets/images/seo_local_growth_1792121186478.jpg';
+import videoCreationImg from '../assets/images/ai_video_ad_creation_1792121186957.jpg';
+
+export {
+  purplePortraitImg,
+  corporatePortraitImg,
+  techGadgetsImg,
+  ecommerceImg,
+  virtualTryonImg,
+  aiInfluencerImg,
+  metaPurpleImg,
+  aiPromoPurpleImg,
+  analyticsCampaignImg,
+  seoGrowthImg,
+  videoCreationImg
+};
+
+export const STEM_ASSET_MAP: Record<string, string> = {
+  'ai_cinematic_tech_gadget_1792413791739': techGadgetsImg,
+  'ecommerce_website_store_1792413810619': ecommerceImg,
+  'ai_virtual_tryon_ad_1792413829863': virtualTryonImg,
+  'ai_influencer_ugc_reels_1792413849514': aiInfluencerImg,
+  'shamsun_purple_portrait_1792125845025': purplePortraitImg,
+  'shamsun_portrait_pro_1792121184000': corporatePortraitImg,
+  'project_meta_purple_1792125845645': metaPurpleImg,
+  'project_ai_promo_purple_1792125846263': aiPromoPurpleImg,
+  'analytics_ad_campaign_1792121185807': analyticsCampaignImg,
+  'seo_local_growth_1792121186478': seoGrowthImg,
+  'ai_video_ad_creation_1792121186957': videoCreationImg,
+};
+
+export const PUBLIC_IMAGE_MAP: Record<string, string> = {
+  'ai_cinematic_tech_gadget_1792413791739': '/images/ai_cinematic_tech_gadget_1792413791739.jpg',
+  'ecommerce_website_store_1792413810619': '/images/ecommerce_website_store_1792413810619.jpg',
+  'ai_virtual_tryon_ad_1792413829863': '/images/ai_virtual_tryon_ad_1792413829863.jpg',
+  'ai_influencer_ugc_reels_1792413849514': '/images/ai_influencer_ugc_reels_1792413849514.jpg',
+  'shamsun_purple_portrait_1792125845025': '/images/shamsun_purple_portrait_1792125845025.jpg',
+  'shamsun_portrait_pro_1792121184000': '/images/shamsun_portrait_pro_1792121184000.jpg',
+  'project_meta_purple_1792125845645': '/images/project_meta_purple_1792125845645.jpg',
+  'project_ai_promo_purple_1792125846263': '/images/project_ai_promo_purple_1792125846263.jpg',
+  'analytics_ad_campaign_1792121185807': '/images/analytics_ad_campaign_1792121185807.jpg',
+  'seo_local_growth_1792121186478': '/images/seo_local_growth_1792121186478.jpg',
+  'ai_video_ad_creation_1792121186957': '/images/ai_video_ad_creation_1792121186957.jpg',
+};
+
+/**
+ * Returns a static public path fallback (/images/...) that works on any host including Vercel.
+ */
+export function getPublicFallbackUrl(
+  url: string | undefined | null,
+  defaultFallback: string = '/images/ai_cinematic_tech_gadget_1792413791739.jpg'
+): string {
+  if (!url) return defaultFallback;
+  for (const [stem, publicPath] of Object.entries(PUBLIC_IMAGE_MAP)) {
+    if (url.includes(stem)) {
+      return publicPath;
+    }
+  }
+  return defaultFallback;
+}
+
+export const ASSET_MAP: Record<string, string> = {
+  // Direct file names & path variants
+  'ai_cinematic_tech_gadget_1792413791739.jpg': techGadgetsImg,
+  '/src/assets/images/ai_cinematic_tech_gadget_1792413791739.jpg': techGadgetsImg,
+  '/images/ai_cinematic_tech_gadget_1792413791739.jpg': techGadgetsImg,
+  'ecommerce_website_store_1792413810619.jpg': ecommerceImg,
+  '/src/assets/images/ecommerce_website_store_1792413810619.jpg': ecommerceImg,
+  '/images/ecommerce_website_store_1792413810619.jpg': ecommerceImg,
+  'ai_virtual_tryon_ad_1792413829863.jpg': virtualTryonImg,
+  '/src/assets/images/ai_virtual_tryon_ad_1792413829863.jpg': virtualTryonImg,
+  '/images/ai_virtual_tryon_ad_1792413829863.jpg': virtualTryonImg,
+  'ai_influencer_ugc_reels_1792413849514.jpg': aiInfluencerImg,
+  '/src/assets/images/ai_influencer_ugc_reels_1792413849514.jpg': aiInfluencerImg,
+  '/images/ai_influencer_ugc_reels_1792413849514.jpg': aiInfluencerImg,
+  'shamsun_purple_portrait_1792125845025.jpg': purplePortraitImg,
+  '/src/assets/images/shamsun_purple_portrait_1792125845025.jpg': purplePortraitImg,
+  '/images/shamsun_purple_portrait_1792125845025.jpg': purplePortraitImg,
+  'shamsun_portrait_pro_1792121184000.jpg': corporatePortraitImg,
+  '/src/assets/images/shamsun_portrait_pro_1792121184000.jpg': corporatePortraitImg,
+  '/images/shamsun_portrait_pro_1792121184000.jpg': corporatePortraitImg,
+  'project_meta_purple_1792125845645.jpg': metaPurpleImg,
+  '/src/assets/images/project_meta_purple_1792125845645.jpg': metaPurpleImg,
+  'project_ai_promo_purple_1792125846263.jpg': aiPromoPurpleImg,
+  '/src/assets/images/project_ai_promo_purple_1792125846263.jpg': aiPromoPurpleImg,
+  'analytics_ad_campaign_1792121185807.jpg': analyticsCampaignImg,
+  '/src/assets/images/analytics_ad_campaign_1792121185807.jpg': analyticsCampaignImg,
+  'seo_local_growth_1792121186478.jpg': seoGrowthImg,
+  '/src/assets/images/seo_local_growth_1792121186478.jpg': seoGrowthImg,
+  'ai_video_ad_creation_1792121186957.jpg': videoCreationImg,
+  '/src/assets/images/ai_video_ad_creation_1792121186957.jpg': videoCreationImg,
+};
+
+/**
+ * Ensures an image URL functions seamlessly in both Vite development and production live builds (e.g. Vercel).
+ * Converts any local filesystem reference (/src/assets/images/...) or database string to the real bundled Vite asset,
+ * while preserving base64 uploads, external HTTP/HTTPS links, and valid production asset URLs.
+ */
+export function resolveImageUrl(url: string | undefined | null, fallback: string = techGadgetsImg): string {
+  if (!url) return fallback;
+  // User uploaded base64 data URL
+  if (url.startsWith('data:image/')) return url;
+  // External web URL
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+
+  // 1. Stem matching against known project and portrait assets (handles hashed build filenames, local paths, and public paths)
+  for (const [stem, asset] of Object.entries(STEM_ASSET_MAP)) {
+    if (url.includes(stem)) {
+      return asset;
+    }
+  }
+
+  // 2. Direct map check
+  if (ASSET_MAP[url]) return ASSET_MAP[url];
+
+  // 3. Key search in url
+  for (const [key, val] of Object.entries(ASSET_MAP)) {
+    if (url.includes(key)) {
+      return val;
+    }
+  }
+
+  // 4. If it's already a valid root-relative or public asset path, keep it
+  if (url.startsWith('/assets/') || url.startsWith('./assets/') || url.startsWith('/images/') || url.startsWith('./images/')) {
+    return url;
+  }
+
+  // Fallback to safe asset if nothing matches
+  return fallback;
+}
+
 export interface Project {
   id: string;
   number: string;
   title: string;
-  category: 'marketplace' | 'ads' | 'ai-video' | 'google' | 'leads';
+  category: 'marketplace' | 'ads' | 'ai-video' | 'google' | 'leads' | 'ecommerce' | 'ai-ar-ads' | 'ai-ugc';
   categoryLabel: string;
   summary: string;
   image: string;
@@ -26,7 +166,7 @@ export const SHAMSUN_DATA = {
     firstName: "Shamsun",
     lastName: "Shahida",
     displayTitle: "Creative Digital Marketer",
-    tagline: "I drive revenue & scalable business growth through Meta Ads, Marketplace Listings, AI Video Ads, Google Ads & Lead Generation.",
+    tagline: "I drive revenue & scalable business growth through Meta Ads, Google Ads, WordPress Design, On-Page & Local SEO, AI Video Ads & Lead Generation.",
     codeSlogan: "</ STRATEGY. ADS. CONVERSIONS />",
     phone: "01326-821781",
     intlPhone: "+880 1326-821781",
@@ -42,11 +182,24 @@ export const SHAMSUN_DATA = {
     projectsDelivered: "150+",
     happyClients: "80+",
     technologiesCount: "12+",
-    portraitImage: "/src/assets/images/shamsun_purple_portrait_1792125845025.jpg",
-    corporateImage: "/src/assets/images/shamsun_portrait_pro_1792121184000.jpg",
-    objectiveEn: "Creative and result-oriented digital marketer specializing in social media marketing, Facebook Marketplace product listing, Facebook Ads & boosting, Google Ads, GA4 analytics, lead generation, data entry, and AI promotional video commercials.",
-    objectiveBn: "ফেসবুক মার্কেটপ্লেস প্রোডাক্ট লিস্টিং, ফেসবুক অ্যাডস রান ও বুস্টিং, গ্রুপ মার্কেটিং, গুগল অ্যাডস ও অ্যানালিটিক্স, ইমেইল মার্কেটিং ও লিড জেনারেশন, ডাটা এন্ট্রি এবং এআই প্রমোশন ভিডিও অ্যাডসে দক্ষ ডিজিটাল মার্কেটার।",
+    portraitImage: purplePortraitImg,
+    corporateImage: corporatePortraitImg,
+    objectiveEn: "Creative and result-oriented digital marketer specializing in social media marketing, Facebook Marketplace product listing, Facebook Ads & boosting, Google Ads, GA4 analytics, WordPress website design, on-page & local SEO, lead generation, data entry, and AI promotional video commercials.",
+    objectiveBn: "ফেসবুক মার্কেটপ্লেস প্রোডাক্ট লিস্টিং, ফেসবুক অ্যাডস রান ও বুস্টিং, ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন, অন-পেজ ও লোকাল এসইও, গুগল অ্যাডস ও অ্যানালিটিক্স, ইমেইল মার্কেটিং ও লিড জেনারেশন, ডাটা এন্ট্রি এবং এআই প্রমোশন ভিডিও অ্যাডসে দক্ষ ডিজিটাল মার্কেটার।",
   },
+  coreExpertise: [
+    "Facebook Ads & Boosting",
+    "Google Ads & GA4",
+    "WordPress Website Design",
+    "On-Page SEO",
+    "Local SEO & GBP",
+    "FB Marketplace Listing",
+    "FB Group Marketing",
+    "Lead Generation",
+    "Email Marketing",
+    "AI Video Ads",
+    "Data Entry",
+  ],
   stats: [
     { value: "4+", label: "YEARS PRACTICAL TRAINING & EXP" },
     { value: "150+", label: "CAMPAIGNS & LISTINGS DELIVERED" },
@@ -129,58 +282,76 @@ export const SHAMSUN_DATA = {
   ],
   projects: [
     {
-      id: "brandix-marketplace",
+      id: "ai-cinematic-tech-gadgets",
       number: "01",
-      title: "FB Marketplace & Meta Ads Scaling",
-      category: "marketplace",
-      categoryLabel: "Marketplace & Meta Ads",
-      summary: "Scaled e-commerce product listings across Facebook Marketplace and paired them with dynamic carousel ads, generating over $143,150 in verified purchases at 6.4x ROAS.",
-      image: "/src/assets/images/project_meta_purple_1792125845645.jpg",
-      metrics: [
-        { label: "Total Revenue", value: "$143,157" },
-        { label: "ROAS Achieved", value: "6.4x" },
-        { label: "Avg CPA", value: "$8.50" },
-        { label: "Listings Ranked", value: "120+ Products" }
-      ],
-      deliverables: ["Marketplace SEO titles & tags", "Meta Ads Manager campaign", "Custom buyer retargeting", "Daily lead handling"],
-      tools: ["Facebook Marketplace", "Meta Ads Manager", "Meta Pixel", "Canva Pro", "Google Sheets"],
-      clientIndustry: "Electronics & Lifestyle Retail"
-    },
-    {
-      id: "ai-promo-commercials",
-      number: "02",
-      title: "AI Promotional Video Commercials",
+      title: "AI Cinematic Video Commercials for Tech Gadgets",
       category: "ai-video",
-      categoryLabel: "AI Video & Content",
-      summary: "Created 18 cinematic AI-generated promotional video spots for consumer tech brand, achieving 85,000+ targeted views and reducing cost per 3s view to $0.008.",
-      image: "/src/assets/images/project_ai_promo_purple_1792125846263.jpg",
+      categoryLabel: "AI Video & 3D Commercials",
+      summary: "Directed prompt-engineered 4K cinematic commercial video ads for cutting-edge smart gadgets, holographic wearables, and audio tech. Scaled across Meta Reels, TikTok, and YouTube with 8.4x ROAS and 2.4M+ viral impressions.",
+      image: techGadgetsImg,
       metrics: [
-        { label: "Targeted Views", value: "85,000+" },
-        { label: "ROAS Boost", value: "8.2x" },
-        { label: "Watch Time", value: "78%" },
-        { label: "Creative Variations", value: "18 Reels" }
+        { label: "Total Reach", value: "2.4M+ Views" },
+        { label: "Ad ROAS", value: "8.4x" },
+        { label: "Cost Per 3s View", value: "$0.007" },
+        { label: "Gadgets Scaled", value: "45+ Products" }
       ],
-      deliverables: ["AI prompt scripts", "Commercial voiceover sync", "9:16 vertical reels", "Thumbnail testing"],
-      tools: ["Generative AI Video", "CapCut Pro", "Meta Business Suite", "Audacity"],
-      clientIndustry: "Consumer Tech & Gadgets"
+      deliverables: ["Runway Gen-3 & Midjourney Prompts", "3-Second Hook Video Engineering", "Holographic Motion & Sound Design", "Multi-Platform 9:16 & 16:9 Cutdowns"],
+      tools: ["Generative AI Video", "Midjourney", "CapCut Pro", "Meta Ads Manager", "ElevenLabs AI"],
+      clientIndustry: "Consumer Tech & Smart Electronics"
     },
     {
-      id: "google-ads-analytics",
-      number: "03",
-      title: "Google Ads & GA4 Lead Generation",
-      category: "google",
-      categoryLabel: "Google PPC & Analytics",
-      summary: "Restructured Google Search ad campaigns and GA4 conversion tracking, lowering cost-per-lead by 38% while driving 340+ verified inbound customer inquiries.",
-      image: "/src/assets/images/analytics_ad_campaign_1792121185807.jpg",
+      id: "ecommerce-website-scaling",
+      number: "02",
+      title: "E-commerce Website",
+      category: "ecommerce",
+      categoryLabel: "E-Commerce Website & Funnel",
+      summary: "Architected high-converting e-commerce web storefront and dynamic product catalog funnel integrated with Facebook Marketplace, Meta Pixel, and automated abandoned checkout flows, generating $210,000+ in trackable sales.",
+      image: ecommerceImg,
       metrics: [
-        { label: "Verified Leads", value: "340+ Inquiries" },
-        { label: "CPA Reduction", value: "-38%" },
-        { label: "Click-Through Rate", value: "5.8%" },
-        { label: "Google Rank", value: "Top 3 Bidding" }
+        { label: "Store Revenue", value: "$210,480" },
+        { label: "Conversion Rate", value: "4.2%" },
+        { label: "Marketplace Leads", value: "1,200+ Inquiries" },
+        { label: "Avg Order Value", value: "$138" }
       ],
-      deliverables: ["Negative keyword filter", "GA4 custom conversion events", "High-CTR ad copy", "Weekly KPI dashboards"],
-      tools: ["Google Ads", "Google Analytics 4", "Google Tag Manager", "Excel"],
-      clientIndustry: "Professional Services & Real Estate"
+      deliverables: ["Full E-commerce Store Optimization", "Meta Catalog & Dynamic Retargeting", "Facebook Marketplace Product Listings", "Automated Cart Recovery Funnels"],
+      tools: ["Shopify / Web Store", "Facebook Marketplace", "Meta Pixel & CAPI", "Google Analytics 4", "Klaviyo"],
+      clientIndustry: "E-Commerce & Retail Brands"
+    },
+    {
+      id: "ai-virtual-tryon-campaign",
+      number: "03",
+      title: "AI-Powered Virtual Try-On Ad Campaign",
+      category: "ai-ar-ads",
+      categoryLabel: "AI Virtual Try-On & AR Ads",
+      summary: "Pioneered interactive AI-powered virtual try-on ad campaigns and AR digital wardrobe overlays for fashion and lifestyle brands, boosting user ad engagement by 185% with 12,500+ interactive try-on sessions.",
+      image: virtualTryonImg,
+      metrics: [
+        { label: "Interactive Try-Ons", value: "12,500+" },
+        { label: "Engagement Rate", value: "+185%" },
+        { label: "ROAS Achieved", value: "6.8x" },
+        { label: "CPA Reduction", value: "-44%" }
+      ],
+      deliverables: ["AI Virtual Try-On Creative Concept", "AR Mobile Camera Ad Filters", "Interactive Instagram & TikTok Story Ads", "Real-Time Purchase Tracking"],
+      tools: ["Spark AR / AI Vision", "Meta Ads Manager", "TikTok Creative Center", "Photoshop AI", "GA4 Tracking"],
+      clientIndustry: "Apparel, Eyewear & Lifestyle"
+    },
+    {
+      id: "autonomous-ai-influencer-ugc",
+      number: "04",
+      title: "Autonomous AI Influencer UGC Reels Generator",
+      category: "ai-ugc",
+      categoryLabel: "Autonomous AI Influencer & UGC",
+      summary: "Created automated AI influencer personas and autonomous UGC video reels system for multi-channel product marketing. Generates dozens of viral organic-style video hooks weekly with zero studio filming costs.",
+      image: aiInfluencerImg,
+      metrics: [
+        { label: "UGC Reels Made", value: "120+ Videos" },
+        { label: "Organic Views", value: "3.8M+ Reach" },
+        { label: "Production Savings", value: "82% Lower Cost" },
+        { label: "Ad Click-Through", value: "4.9% CTR" }
+      ],
+      deliverables: ["Custom AI Digital Persona Design", "Viral Hook Script Generation", "Automated Lip-Sync & Voice Cloning", "TikTok & Meta Reels Ad Syndication"],
+      tools: ["Generative AI Avatars", "HeyGen / D-ID", "CapCut Pro", "Meta Business Suite", "TikTok Ads"],
+      clientIndustry: "Direct-to-Consumer & App Tech"
     }
   ] as Project[],
   toolkit: [

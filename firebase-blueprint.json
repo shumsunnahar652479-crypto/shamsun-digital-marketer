@@ -29,6 +29,10 @@
           "type": "array",
           "description": "Work process steps"
         },
+        "coreExpertise": {
+          "type": "array",
+          "description": "Ordered list of core expertise and focus skills displayed in the hero card"
+        },
         "updatedAt": {
           "type": "string",
           "description": "Timestamp of update"

@@ -12,7 +12,7 @@ import AdminPanelModal from './components/AdminPanelModal';
 import { Settings, Sparkles } from 'lucide-react';
 
 function PortfolioApp() {
-  const { setIsAdminOpen } = usePortfolio();
+  const { isAdminOpen, setIsAdminOpen } = usePortfolio();
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
   const [lang, setLang] = useState<'en' | 'bn'>('en');
   const [prefilledService, setPrefilledService] = useState<string>('');
@@ -91,7 +91,7 @@ function PortfolioApp() {
       />
 
       {/* 9. Full Admin & CMS Panel Modal */}
-      <AdminPanelModal />
+      {isAdminOpen && <AdminPanelModal />}
 
       {/* 10. Persistent Floating Admin Panel Pill in Bottom Corner */}
       <div className="fixed bottom-5 right-5 z-40">
